@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OG Image Generator · When the Wrong Answer Can Cost a Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      background: #f8f3e8;
+      color: #1c1611;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 { font-size: 1.4rem; margin: 0.5rem 0 0; }
+    p.note { max-width: 46rem; line-height: 1.6; margin: 0; text-align: center; color: rgba(28,22,17,0.75); }
+    canvas { width: min(960px, 100%); border: 1px solid rgba(90,45,138,0.25); border-radius: 8px; background: #f8f3e8; }
+    button {
+      font: inherit; font-weight: 700; font-size: 1rem;
+      padding: 0.8rem 1.8rem; border: none; border-radius: 8px; cursor: pointer;
+      background: #5a2d8a; color: #f8f3e8;
+    }
+    button:hover { background: #43205f; }
+  </style>
+</head>
+<body>
+  <h1>Link-preview image (1200 &times; 630)</h1>
+  <p class="note">Click the button to download <strong>og-image.png</strong>, then upload it to the root of the GitHub repository
+  (<em>Add file &rarr; Upload files</em>). GitHub Pages redeploys automatically within a minute, and every platform&rsquo;s
+  link preview will pick up the image.</p>
+  <canvas id="card" width="1200" height="630"></canvas>
+  <button id="download" type="button">Download og-image.png</button>
+
+  <script>
+    var canvas = document.getElementById("card");
+    var ctx = canvas.getContext("2d");
+    var CREAM = "#f8f3e8", INK = "#1c1611", INK_SOFT = "#4a4038", PURPLE = "#5a2d8a";
+
+    function draw() {
+      ctx.fillStyle = CREAM;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      var g1 = ctx.createRadialGradient(1020, -30, 0, 1020, -30, 620);
+      g1.addColorStop(0, "rgba(90,45,138,0.10)");
+      g1.addColorStop(0.6, "rgba(90,45,138,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      var g2 = ctx.createRadialGradient(-60, 660, 0, -60, 660, 560);
+      g2.addColorStop(0, "rgba(90,45,138,0.08)");
+      g2.addColorStop(0.55, "rgba(90,45,138,0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.strokeStyle = "rgba(90,45,138,0.3)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(34, 34, 1132, 562);
+
+      ctx.textAlign = "center";
+
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "7px";
+      ctx.fillStyle = PURPLE;
+      ctx.font = "600 24px 'Playfair Display', Georgia, serif";
+      ctx.fillText("STREETCHAT BEHAVIOURAL SPECIALISATION", 600, 168);
+      ctx.letterSpacing = "0px";
+
+      ctx.font = "900 84px 'Playfair Display', Georgia, serif";
+      ctx.fillStyle = INK;
+      var line1a = "When the ", line1b = "Wrong Answer";
+      ctx.font = "900 84px 'Playfair Display', Georgia, serif";
+      var wA = ctx.measureText(line1a).width;
+      ctx.font = "italic 900 84px 'Playfair Display', Georgia, serif";
+      var wB = ctx.measureText(line1b).width;
+      var startX = 600 - (wA + wB) / 2;
+      ctx.textAlign = "left";
+      ctx.font = "900 84px 'Playfair Display', Georgia, serif";
+      ctx.fillText(line1a, startX, 298);
+      ctx.font = "italic 900 84px 'Playfair Display', Georgia, serif";
+      ctx.fillStyle = PURPLE;
+      ctx.fillText(line1b, startX + wA, 298);
+      ctx.textAlign = "center";
+
+      ctx.font = "900 84px 'Playfair Display', Georgia, serif";
+      ctx.fillStyle = INK;
+      ctx.fillText("Can Cost a Life", 600, 396);
+
+      ctx.font = "600 29px 'Playfair Display', Georgia, serif";
+      ctx.fillStyle = INK_SOFT;
+      ctx.fillText("Why Homeless Women and Youth Need a Different Kind of AI", 600, 470);
+
+      ctx.strokeStyle = "rgba(90,45,138,0.5)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(440, 532); ctx.lineTo(560, 532);
+      ctx.moveTo(640, 532); ctx.lineTo(760, 532);
+      ctx.stroke();
+
+      ctx.fillStyle = PURPLE;
+      ctx.beginPath();
+      ctx.moveTo(600, 519); ctx.lineTo(613, 532); ctx.lineTo(600, 545); ctx.lineTo(587, 532);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Wait for the webfont so the canvas doesn't bake in fallback serif
+    Promise.all([
+      document.fonts.load("900 84px 'Playfair Display'"),
+      document.fonts.load("italic 900 84px 'Playfair Display'"),
+      document.fonts.load("600 29px 'Playfair Display'")
+    ]).then(function () {
+      return document.fonts.ready;
+    }).then(draw).catch(draw);
+
+    document.getElementById("download").addEventListener("click", function () {
+      var a = document.createElement("a");
+      a.download = "og-image.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+  </script>
+</body>
+</html>
