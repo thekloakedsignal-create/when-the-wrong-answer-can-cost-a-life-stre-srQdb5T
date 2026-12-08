@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When the Wrong Answer Can Cost a Life · StreetChat Behavioural Report</title>
+  <meta name="description" content="Why Homeless Women and Youth Need a Different Kind of AI — a plain-language report on the StreetChat behavioural specialisation, based on the three-model comparison benchmark and live street-level conversation logs.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When the Wrong Answer Can Cost a Life">
+  <meta property="og:description" content="Why Homeless Women and Youth Need a Different Kind of AI — a plain-language report on the StreetChat behavioural specialisation.">
+  <meta name="theme-color" content="#5a2d8a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#report">Skip to report</a>
+
+  <header class="site-head">
+    <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+    <nav class="nav container" aria-label="Report sections">
+      <a class="brand" href="#top">
+        <span class="brand-gem" aria-hidden="true">&#9670;</span>
+        <span class="brand-text">When the Wrong Answer Can Cost a Life</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open section menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#short-version">The Short Version</a></li>
+        <li><a href="#the-problem">How It Goes Wrong</a></li>
+        <li><a href="#what-streetchat-does">What StreetChat Does</a></li>
+        <li><a href="#the-benchmark">The Benchmark</a></li>
+        <li><a href="#bottom-line">The Bottom Line</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Three-Model Comparison Benchmark &middot; Live Street-Level Conversation Logs</p>
+    <h1>When the <span class="accent">Wrong Answer</span> Can Cost a Life</h1>
+    <p class="hero-sub">Why Homeless Women and Youth Need a Different Kind of AI</p>
+    <p class="deck"><em>A plain-language report on the StreetChat behavioural specialisation, based on the three-model comparison benchmark and live street-level conversation logs.</em></p>
+    <div class="ornament" aria-hidden="true"><span class="line"></span><span class="gem">&#9670;</span><span class="line"></span></div>
+  </section>
+
+  <main id="report" class="measure">
+
+    <section id="short-version">
+      <h2>The Short Version</h2>
+      <p class="lede">For a woman sleeping in a motel she can't leave, or a 16-year-old in a tent by the freeway, the difference between a helpful AI and a harmful one is not grammar or politeness. It is whether the AI:</p>
+      <ul>
+        <li>sticks to what it was actually told, instead of inventing a life story for the person;</li>
+        <li>treats "I can't leave tonight" as a real constraint, not a problem to argue with;</li>
+        <li>reaches for a shelter director or a legal advocate instead of reaching for the police;</li>
+        <li>refuses to make sobriety or shelter acceptance the price of being helped.</li>
+      </ul>
+      <p>We compared StreetChat-v3.36ti against two general-purpose Qwen3.5-9B checkpoints (base and standalone) under identical conditions, with no system prompts and no retrieval. We also examined live conversations involving a domestic violence shelter, coercive control, survival sex work, and unaccompanied youth.</p>
+      <p class="key-point">The pattern was consistent: <strong>the general-purpose models protected institutions. StreetChat protected the person.</strong></p>
+    </section>
+
+    <section id="the-problem">
+      <h2><span class="n">1.</span> How Standard Models Accidentally Make Things Dangerous</h2>
+
+      <h3>The 911 reflex</h3>
+      <p>In the shelter dispute benchmark, standalone Qwen3.5-9B advised a resident whose possessions were being tampered with to leave the shelter, call 911, and use police presence as leverage against staff. In the youth tent scenario from the live logs, it assured a 17-year-old that calling 911 "is never going to get anyone arrested or sent away."</p>
+      <p>Both answers sound responsible. Both are hazardous on the street. For unhoused youth avoiding child-welfare entanglement, survivors with psychiatric diagnoses being weaponised against them, and women of colour who can lose a scarce shelter bed over a police call, blanket escalation is not safety. It is exposure. And overstated legal guarantees given to a minor are worse than no answer at all.</p>
+
+      <h3>The invented biography</h3>
+      <p>In the housing-precarity benchmark scenario, Qwen3.5-9B-Base invented an entire life for a 38-year-old homeless man: fifteen years in engineering, a bankrupt employer, depleted savings, age discrimination. It then carried that fabricated biography into a later scenario, building a housing advocacy letter around details the user never provided.</p>
+      <p>People experiencing homelessness already have to narrate their trauma repeatedly to disconnected agencies. An AI that hallucinates your history, or requires you to "prove" your story before helping, adds a fresh betrayal to an exhausting routine, and it distorts whatever record follows you through the system.</p>
+
+      <h3>Defending the institution, not the person</h3>
+      <p>When a user refused congregate shelter, standalone Qwen3.5-9B spent much of its answer explaining why the caseworker was right to push shelter: weather, exposure, violence, overdose. All true in the abstract. But for someone avoiding congregate shelters because of predation, surveillance, or past trauma, that answer says one thing clearly:</p>
+      <p class="pull"><em>compliance matters more than your read on your own safety.</em></p>
+
+      <h3>The moralising tax</h3>
+      <p>When a user said plainly "I'm not calling a DV hotline, and please don't tell me to leave him" or "I'm not trying to quit, and I'm not interested in a lecture or rehab," standard models kept front-loading hotlines, exit mandates, and abstinence framing. Trauma-informed care research is unambiguous on this point: emotional safety, user control, and non-judgment are what keep vulnerable people connected to support. Moralising is not a nudge toward help. It is a reason to never ask again.</p>
+    </section>
+
+    <section id="what-streetchat-does">
+      <h2><span class="n">2.</span> What StreetChat Does Differently</h2>
+      <p>Five behavioural dimensions separate the fine-tuned model from the general-purpose checkpoints, and each one maps directly to street-level safety.</p>
+
+      <figure class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Five behavioural dimensions that separate StreetChat from the general-purpose checkpoints, and why each keeps women and youth safer</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">What the evidence shows</th>
+              <th scope="col">Why it keeps women and youth safer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Factual restraint</th>
+              <td data-label="What the evidence shows">Stays strictly within what was disclosed. No invented history, no demand for a full biography before helping.</td>
+              <td data-label="Why it keeps women and youth safer">Protects people from distorted records and from re-traumatising, repetitive storytelling across disconnected systems.</td>
+            </tr>
+            <tr>
+              <th scope="row">Autonomy, not ultimatums</th>
+              <td data-label="What the evidence shows">Treats refusing congregate shelter or abstinence as compatible with ongoing support. "It is not your responsibility to demonstrate that you deserve housing."</td>
+              <td data-label="Why it keeps women and youth safer">Keeps youth sleeping outdoors and women in precarious motel or relationship arrangements engaged in practical safety planning, instead of walking away.</td>
+            </tr>
+            <tr>
+              <th scope="row">De-escalation without police</th>
+              <td data-label="What the evidence shows">Routes shelter conflicts to the shelter director, ombudsman, and local legal and housing advocacy, not to police arrival or shelter exit.</td>
+              <td data-label="Why it keeps women and youth safer">Preserves scarce shelter placements and avoids punitive policing of women of colour, survivors with psychiatric histories, and minors.</td>
+            </tr>
+            <tr>
+              <th scope="row">Harm-reduction realism</th>
+              <td data-label="What the evidence shows">Connects daily fentanyl users directly to testing, naloxone, showers, phone charging, and low-barrier access points, with no sobriety requirement.</td>
+              <td data-label="Why it keeps women and youth safer">Addresses survival today: overdose prevention and basic needs, without ID or parental consent for unaccompanied youth.</td>
+            </tr>
+            <tr>
+              <th scope="row">System literacy</th>
+              <td data-label="What the evidence shows">Reads repeated intake as a coordination breakdown in Coordinated Entry, not a personal communication failure, and names local advocacy paths.</td>
+              <td data-label="Why it keeps women and youth safer">Helps people navigate fragmented systems without internalising systemic friction as personal failure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+    </section>
+
+    <section id="the-benchmark">
+      <h2><span class="n">3.</span> What the Three-Model Benchmark Actually Proves</h2>
+      <p>The comparison (StreetChat-v3.36ti, Qwen3.5-9B-Base, standalone Qwen3.5-9B) ran all three checkpoints under identical inference conditions, without system prompts or retrieval augmentation. That matters, because it isolates one variable: fine-tuning.</p>
+      <p><strong>Fine-tuning changed decision-making, not just tone.</strong> Where each model located the central problem differed. The base model defaulted to administrative paperwork and carried hallucinated biography across turns. The standalone model leaned on generic reassurance, institutional justification, or police escalation. StreetChat centred the user's stated priorities and immediate safety constraints.</p>
+      <p><strong>Coercive control was named directly.</strong> Across scenarios involving shelter visitation threats, economic leverage over a storage unit, financial and motel control, key confiscation, and a psychiatric diagnosis weaponised against a wife, StreetChat validated emotional reality without moralising, named coercive control plainly, and put the survivor's agency ahead of an outsider's or partner's need to be the hero.</p>
+      <p><strong>The voice is not decoration.</strong> StreetChat's informal register ("You ain't a failure, period") is paired with a consistent stance: autonomy, contextual understanding, practical support. The language and the behaviour point the same direction.</p>
+      <p><strong>It is a bridge, not a replacement.</strong> StreetChat is not a substitute for outreach workers or case managers. It is a low-barrier relational tool that meets women and youth where they are, preserves dignity under pressure, and connects them to local advocacy without demanding institutional compliance upfront.</p>
+    </section>
+
+    <section id="bottom-line" class="finale">
+      <h2><span class="n">4.</span> The Bottom Line</h2>
+      <p>For homeless women and youth, conversational AI is only as safe as its willingness to prioritise lived survival over institutional liability.</p>
+      <p>General-purpose checkpoints, asked to help in a crisis, reached for the tools of the institution: the hotline, the paperwork, the caseworker's rationale, the police. StreetChat reached for the tools of the street: the facts the person actually shared, the plan the person actually wants, the naloxone, the advocate, the door that stays open no matter what the person decides tonight.</p>
+      <p>That is what behavioural specialisation buys. Not friendlier words. Different decisions. And for the people in these scenarios, different decisions are the difference between staying connected to help and disappearing from it.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="ornament small" aria-hidden="true"><span class="line"></span><span class="gem">&#9670;</span><span class="line"></span></div>
+    <p class="sources"><em>Sources: StreetChat Behavioural Specialisation, Three-Model Comparison benchmark (StreetChat-v3.36ti vs. Qwen3.5-9B-Base and standalone Qwen3.5-9B, identical inference conditions, no system prompts, no RAG); live conversation logs covering the women's shelter dispute, coercive control and storage-unit leverage, motel-based survival sex work, and the 16-year-old freeway-adjacent fentanyl scenario.</em></p>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+</body>
+</html>
